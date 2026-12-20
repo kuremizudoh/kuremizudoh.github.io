@@ -73,9 +73,10 @@
 
     /* Three quiet, image-only navigation links; labels appear on hover/focus. */
     .menu {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,34px);width:min(690px,100%);margin:-6px auto 0}
-　  .menu a {display:flex;align-items:center;flex-direction:column;justify-content:center;gap:0;min-height:90px;padding:0 8px;border:0;color:var(--ink);text-decoration:none}
+    .menu a {display:flex;align-items:center;flex-direction:column;justify-content:center;gap:0;min-height:90px;padding:0 8px;border:0;background:transparent;box-shadow:none;color:var(--ink);text-decoration:none}
     .menu .menu-icon {display:block;width:min(100%,80px);height:auto;aspect-ratio:1;object-fit:contain;transition:transform .2s ease,opacity .2s ease}
     .menu .menu-label {display:block;opacity:0;line-height:1.6;font:12px/1.6 Georgia,serif;letter-spacing:.20em;transition:opacity .18s ease}
+    .menu a:hover,.menu a:focus-visible {background:transparent;border-color:transparent;box-shadow:none}
     .menu a:hover .menu-label,.menu a:focus-visible .menu-label {opacity:1}
     .menu a:hover .menu-icon,.menu a:focus-visible .menu-icon {transform:translateY(-2px);opacity:.82}
     .page .back {display:flex;align-items:center;justify-content:center;width:76px;height:76px;margin:44px auto 0;padding:0;border:0}
