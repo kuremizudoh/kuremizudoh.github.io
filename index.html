@@ -402,6 +402,8 @@
        * "h3" and "divider" block types are also supported.
        */
       const journalEntries = [
+        {id:'sns-detox',category:'notes',title:'SNSデトックス中。',
+         date:'2026-12-21',vertical:false,blocks:[{type:'p',text:"今年初夏の頃から仕事を絞っております。昨年・一昨年の反動のようなものです。\nそれに合わせてSNSデトックスもすることにしました。\n半分くらいネットがリアルみたいな感覚になりかけていたので、ちょうど良い機会でした。\nただそうすると、脳内のアレコレをアウトプットをする場がなくなってしまうのでHPを作成した次第です。\nXの方は投稿やタイムラインの閲覧は極力控えていますが、チャットのご連絡があれば気づけるようになっております。\n\n今後ともよろしくお願いいたします。"}]},
         {id:'jikan-wo-hensai-shimasu',category:'novels',title:'時間を返済します',
          date:'2026-12-21',author:'紅水康介',vertical:true,contentFile:'journal/jikan-wo-hensai-shimasu.json'},
         {id:'sakuga',category:'scripts',title:'ｓａｋｕｇａ',
@@ -443,7 +445,7 @@
           link.href = '#journal/' + encodeURIComponent(item.id);
           const title = document.createElement('span');
           title.className = 'journal-entry-title';
-          title.textContent = (item.category === 'novels' || item.category === 'scripts') ? '『' + item.title + '』' : item.title;
+          title.textContent = '『' + item.title + '』';
           const date = document.createElement('time');
           date.className = 'journal-entry-date';
           date.dateTime = item.date;
@@ -463,13 +465,13 @@
       const readerToggle = document.getElementById('journal-orientation-toggle');
       const readerHint = document.getElementById('journal-reading-hint');
       const articleCache = new Map();
-      function setJournalWritingMode(vertical) {
-        preferVerticalReading = vertical;
+      function setJournalWritingMode(vertical, rememberPreference = true) {
+        if (rememberPreference) preferVerticalReading = vertical;
         journalReaderBody.classList.toggle('is-vertical', vertical);
         journalReaderBody.classList.toggle('is-horizontal', !vertical);
         readerToggle.textContent = vertical ? '横書きに切り替える' : '縦書きに切り替える';
         readerHint.textContent = vertical ? '横方向にスクロールしてお読みください' : '下方向にスクロールしてお読みください';
-        const readingType = journalReaderBody.classList.contains('is-screenplay') ? 'シナリオ' : '小説';
+        const readingType = journalReaderBody.classList.contains('is-screenplay') ? 'シナリオ' : journalReaderBody.classList.contains('is-notes') ? '雑記' : '小説';
         journalReaderBody.setAttribute('aria-label', readingType + (vertical ? '本文（縦書き）' : '本文（横書き）'));
         journalReaderBody.scrollLeft = 0;
       }
@@ -574,7 +576,8 @@
         journalDisclaimer.hidden = !(article.category === 'novels' || article.category === 'scripts');
         readerControls.hidden = !article.vertical;
         journalReaderBody.classList.toggle('is-screenplay', article.category === 'scripts');
-        setJournalWritingMode(article.vertical !== false && preferVerticalReading);
+        journalReaderBody.classList.toggle('is-notes', article.category === 'notes');
+        setJournalWritingMode(article.vertical !== false && preferVerticalReading, article.vertical !== false);
         journalReaderBody.replaceChildren();
         if (article.contentFile) {
           const status = document.createElement('p');
