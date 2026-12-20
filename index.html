@@ -190,6 +190,33 @@
       .journal-reader-body.is-vertical {height:clamp(340px,68svh,640px);padding:12px 10px;font-size:15px;line-height:1.95}
       .journal-reader-body.is-horizontal {font-size:15px;line-height:2.2}
     }
+
+    /* Screenplay: line-for-line adaptation of the submitted DOCX. */
+    .journal-reader-body.is-screenplay.is-vertical {height:clamp(375px,64svh,660px);padding:18px 20px;font-size:15px;line-height:1.65;letter-spacing:.015em;word-break:normal}
+    .page .journal-reader-body.is-screenplay.is-vertical .script-line {
+      display:block;margin:0;margin-block-end:.43em;margin-inline-start:var(--script-indent,0em);
+      font:inherit;line-height:inherit;letter-spacing:.015em;color:#332922;
+      text-indent:var(--script-first,0em);white-space:pre-wrap;overflow-wrap:normal
+    }
+    .page .journal-reader-body.is-screenplay.is-vertical .script-scene,
+    .page .journal-reader-body.is-screenplay.is-vertical .script-heading {font-weight:600}
+    .page .journal-reader-body.is-screenplay.is-vertical .script-colophon {font-size:.86em;color:#746458}
+    .journal-reader-body.is-screenplay.is-vertical .script-space {display:block;inline-size:100%;block-size:1em}
+    .journal-reader-body.is-screenplay ruby {ruby-position:over}
+    .journal-reader-body.is-screenplay rt {font-size:.55em}
+    .page .journal-reader-body.is-screenplay.is-horizontal .script-line {
+      display:block;margin:0 0 .20em;padding-inline-start:var(--script-indent,0em);
+      font:inherit;line-height:1.9;letter-spacing:.015em;color:#332922;
+      text-indent:var(--script-first,0em);white-space:pre-wrap
+    }
+    .page .journal-reader-body.is-screenplay.is-horizontal .script-scene,
+    .page .journal-reader-body.is-screenplay.is-horizontal .script-heading {font-weight:600}
+    .page .journal-reader-body.is-screenplay.is-horizontal .script-colophon {font-size:.86em;color:#746458}
+    .journal-reader-body.is-screenplay.is-horizontal .script-space {height:1em}
+    @media(max-width:560px) {
+      .journal-reader-body.is-screenplay.is-vertical {height:clamp(345px,65svh,600px);font-size:14px;line-height:1.6;padding:14px 8px}
+      .page .journal-reader-body.is-screenplay.is-vertical .script-line {margin-block-end:.34em}
+    }
     @media (prefers-reduced-motion:reduce) {
       html {scroll-behavior:auto}
       .menu a {transition:none}
@@ -353,7 +380,9 @@
        */
       const journalEntries = [
         {id:'jikan-wo-hensai-shimasu',category:'novels',title:'時間を返済します',
-         date:'2026-12-21',author:'紅水康介',vertical:true,contentFile:'journal/jikan-wo-hensai-shimasu.json'}
+         date:'2026-12-21',author:'紅水康介',vertical:true,contentFile:'journal/jikan-wo-hensai-shimasu.json'},
+        {id:'sakuga',category:'scripts',title:'ｓａｋｕｇａ',
+         date:'2026-12-21',author:'紅水康介',vertical:true,compressed:true,contentFile:'journal/sakuga.json.gz'}
       ];
       const journalCategories = [
         {id:'notes',label:'雑記'},
@@ -416,7 +445,8 @@
         journalReaderBody.classList.toggle('is-horizontal', !vertical);
         readerToggle.textContent = vertical ? '横書きに切り替える' : '縦書きに切り替える';
         readerHint.textContent = vertical ? '横方向にスクロールしてお読みください' : '下方向にスクロールしてお読みください';
-        journalReaderBody.setAttribute('aria-label', vertical ? '小説本文（縦書き）' : '小説本文（横書き）');
+        const readingType = journalReaderBody.classList.contains('is-screenplay') ? 'シナリオ' : '小説';
+        journalReaderBody.setAttribute('aria-label', readingType + (vertical ? '本文（縦書き）' : '本文（横書き）'));
         journalReaderBody.scrollLeft = 0;
       }
       readerToggle.addEventListener('click', () => setJournalWritingMode(!preferVerticalReading));
@@ -431,14 +461,55 @@
           if (!articleCache.has(article.contentFile)) {
             const response = await fetch(article.contentFile);
             if (!response.ok) throw new Error('HTTP ' + response.status);
-            const data = await response.json();
+            let data;
+            if (article.compressed) {
+              if (!response.body || typeof DecompressionStream !== 'function') throw new Error('gzip reader unavailable');
+              const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
+              data = JSON.parse(await new Response(stream).text());
+            } else {
+              data = await response.json();
+            }
             if (!Array.isArray(data.blocks) || data.title !== article.title) throw new Error('Invalid article content');
             articleCache.set(article.contentFile, data);
           }
           if (requestId !== activeArticleRequest) return;
           const data = articleCache.get(article.contentFile);
           journalReaderBody.replaceChildren();
+          const screenplayData = data.schemaVersion === 2 && article.category === 'scripts';
           data.blocks.forEach(block => {
+            if (screenplayData) {
+              if (block.k === 'space') {
+                const space = document.createElement('div');
+                space.className = 'script-space';
+                space.setAttribute('aria-hidden','true');
+                journalReaderBody.append(space);
+                return;
+              }
+              const element = document.createElement(block.k === 'scene' || block.k === 'heading' ? 'h3' : 'p');
+              element.className = 'script-line script-' + (block.k || 'action');
+              if (typeof block.l === 'number') element.style.setProperty('--script-indent', block.l + 'em');
+              if (typeof block.f === 'number') element.style.setProperty('--script-first', block.f + 'em');
+              if (Array.isArray(block.s)) {
+                block.s.forEach(part => {
+                  if (typeof part === 'string') {
+                    element.append(document.createTextNode(part));
+                  } else if (part && typeof part.b === 'string') {
+                    const ruby = document.createElement('ruby');
+                    ruby.append(document.createTextNode(part.b));
+                    if (part.r) {
+                      const rt = document.createElement('rt');
+                      rt.textContent = part.r;
+                      ruby.append(rt);
+                    }
+                    element.append(ruby);
+                  }
+                });
+              } else {
+                element.textContent = block.t || '';
+              }
+              journalReaderBody.append(element);
+              return;
+            }
             if (block.type === 'spacer') {
               const space = document.createElement('div');
               space.className = 'journal-paragraph-space';
@@ -477,6 +548,7 @@
         readerAuthor.textContent = article.author || '';
         readerAuthor.hidden = !article.author;
         readerControls.hidden = !article.vertical;
+        journalReaderBody.classList.toggle('is-screenplay', article.category === 'scripts');
         setJournalWritingMode(article.vertical !== false && preferVerticalReading);
         journalReaderBody.replaceChildren();
         if (article.contentFile) {
