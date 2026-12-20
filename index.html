@@ -120,6 +120,50 @@
       .contact-form {gap:20px;margin-top:32px}
       .contact-field input,.contact-field textarea {font-size:16px}
     }
+
+    /* JOURNAL: quiet two-column index, with standalone article reading view. */
+    .site.journal-view {align-items:flex-start}
+    .page.journal-page {width:min(900px,100%);align-self:flex-start;text-align:left;padding:70px 8px 76px;color:#332922}
+    .journal-page h1 {text-align:center;margin-bottom:55px}
+    .journal-layout {display:grid;grid-template-columns:160px minmax(0,1fr);gap:42px;max-width:810px;margin:0 auto;min-height:240px}
+    .journal-categories {display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:5px 20px 0 0;border-right:1px solid var(--line)}
+    .journal-tab {appearance:none;position:relative;display:block;width:100%;padding:12px 10px 12px 18px;border:0;background:transparent;color:#726459;text-align:left;font:15px/1.6 "Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;letter-spacing:.10em;cursor:pointer;transition:color .18s ease}
+    .journal-tab::before {content:"";position:absolute;left:0;top:13px;bottom:13px;width:2px;background:transparent}
+    .journal-tab.is-active {color:#332922;font-weight:600}
+    .journal-tab.is-active::before {background:var(--vermilion)}
+    .journal-tab:hover {color:#a65b45}
+    .journal-tab:focus-visible {outline:2px solid var(--vermilion);outline-offset:2px}
+    .journal-panel {min-width:0;padding-top:10px}
+    .journal-panel h2 {margin:0 0 23px;color:#6d5a4c;font:13px/1.7 "Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;font-weight:400;letter-spacing:.12em}
+    .journal-entry-list {list-style:none;margin:0;padding:0}
+    .journal-entry-list li {margin:0;border-bottom:1px solid rgba(76,61,47,.20)}
+    .journal-entry-list a {display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:16px 1px;color:#332922;font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;text-decoration:none;line-height:1.85}
+    .journal-entry-list a:hover,.journal-entry-list a:focus-visible {color:#994b39}
+    .journal-entry-title {min-width:0;font-size:15px;overflow-wrap:anywhere}
+    .journal-entry-date {flex-shrink:0;color:#817368;font:11px/1.8 Georgia,serif;letter-spacing:.03em}
+    .page .journal-empty {margin:35px 0 0;color:#817368;font:13px/2 "Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;letter-spacing:.04em}
+    .journal-reader {max-width:700px;margin:0 auto}
+    .journal-return {display:inline-block;margin-bottom:44px;padding-bottom:5px;border-bottom:1px solid var(--line);font:12px/1.8 Georgia,"Yu Mincho",serif;letter-spacing:.07em}
+    .journal-return:hover {color:var(--vermilion)}
+    .page .journal-reader-date {margin:0 0 15px;color:#75685d;font:12px/1.8 Georgia,serif;letter-spacing:.09em}
+    .journal-reader h2 {margin:0 0 42px;font:normal 25px/1.65 "Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;letter-spacing:.055em;overflow-wrap:anywhere}
+    .journal-reader-body {font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;font-size:15px;line-height:2.35;letter-spacing:.035em;overflow-wrap:anywhere}
+    .page .journal-reader-body p {margin:0 0 1.75em;color:#332922;font:inherit;letter-spacing:inherit;white-space:pre-wrap}
+    .journal-reader-body h3 {margin:2.1em 0 1em;font-size:16px;font-weight:600}
+    .journal-reader-body hr {width:46px;margin:2.5em auto;border:0;border-top:1px solid var(--line)}
+    @media (max-width:560px) {
+      .page.journal-page {padding:45px 0 54px}
+      .journal-page h1 {margin-bottom:34px}
+      .journal-layout {display:block;min-height:210px}
+      .journal-categories {flex-direction:row;justify-content:flex-start;gap:16px;padding:0 0 10px;border-right:0;border-bottom:1px solid var(--line)}
+      .journal-tab {width:auto;min-width:72px;padding:10px 9px 12px;text-align:center;font-size:14px}
+      .journal-tab::before {left:10px;right:10px;top:auto;bottom:0;width:auto;height:2px}
+      .journal-panel {padding-top:26px}
+      .journal-entry-list a {flex-direction:column;align-items:flex-start;gap:3px;padding:15px 0}
+      .journal-reader h2 {font-size:21px}
+      .journal-reader-body {font-size:14px;line-height:2.25}
+    }
+    @media (prefers-reduced-motion:reduce) {.journal-tab {transition:none}}
     @media (prefers-reduced-motion:reduce) {
       html {scroll-behavior:auto}
       .menu a {transition:none}
@@ -143,7 +187,28 @@
     <!-- The four page contents are not displayed beneath the home page. -->
     <section class="page" id="works" hidden><h1>WORKS</h1><p>Coming soon.</p><a class="back" href="#home" aria-label="HOME" title="HOME"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAACwBAMAAABdmfltAAAAGFBMVEUAAABNOStNOStNOStNOStNOStNOStNOSs/u9l7AAAACHRSTlMAJEltkrbb/1y0/6IAAAQ4SURBVHja7ZrLUtswFIZ/n7jrKly6TgvsQwusYWi7bgo8QKev1SfoBdhDOtlDwcvOpAzeB4j2JLgLJ7GcyPaRrUxLq39DEjLfKIo+nSMB4OLi4uLi4uLyl8czeO/G8+g8nAN4aweIPnPJxOb6OwC8fe7ba+yPdiAAgJ79tDzipUb8c03YBXvvxw9adsHJQJcbNsHUAoDzQB27FfAmANy3TwDgSdMeuLYNIDrEwxEA7NoDvwaAXgh0JQB/2xbYbwLxaKOjycTYAO8Bo8GiFwKgd3bAyw0Aw2MgnmieJcR143z07D6YrL6q4DUBYNAZP23zLCGmG+3J80GHZQkx3QiSF85YlhDXjSQ8S4jtRhKWJUXgJxM3ksTj36gEjr+k2I0kvRBArVUFvKS4oeQQAFZFeXDajSQMS8jEjSSnhZaQiRtJhoWWkJEbBpbkgf0ZNwwsyQPvzrrBt4TM3OBbQoZuJLnJt4RYdUM75G+5tYQKWpScr2AQ5HVcmeDVLDeYlpCxG4olxzmWUJ4bvSB/i+rKbEuIWzeyLXltAo7rhiwqLz05HgQTnO8GyxIq44Yy5CDLEirjhpJ2Vi3RgeNFf8pqcAedjFpCmXUj4PX65xmWaMC11mQnYCTLEg14Y7J3sZJhCZV0o7CWkN4NzlJLtS8ztYTKuqFY8l13LiGtG2dGdx49XftCWjc6ZrcpOktI58aN4TXNQM4OmXRncQ9lkraENHUDUbnrpffZ4E3zG6jpBaUFj7fsciNO1xLK+kWZqLWEpj/KMCwHvZqyhIrbd+aSm7JEAfuNwhal0JI1HfhFcYtSWEu8hgbcyGzfDWqJ0IBDo21YU0uOAEgN+Dq7fWfXkijUgO8v744qLePosN9NloLy+slTWU2Q3pe+VpCoIhfoG95ilcncwL7BfvtC4O7aOthb2RUAbtvXFaZCs9F7b/YEACwe7FidY+/t+vjR1rZN8LJSdbZEafBMaap9UEf/0d6I06cMv2lrVcS1LPpx7a2sA8BuUBLs6QY8/BoCVxd7AvCbgZU5pm0Aw08hANx8A4AdO3NcA4DT0Q51c8ybQA74ZepY3ZUANW2AvWaqZj10AKzbAJMYNaqj/AKwYAUM4EItmiHnr3UM8AKA1PLqqP1DBXADGKaK1u2oCam6bTaAh/TJTm1MKggigLs0WAL16lPhCaW/mfRMwgI4JqmRjNPE4yv/DvyvgT03FXMHF53+5f+zKqI/9eUJt47nDpZuKhz4ESj97+1uc9vopaaFLgZz2nUNRHLAvjBbFYsscFj8f0tTEGrNNv2a4/YdgOV9mZrw1aXpEdaU+/xFMX1g04KHALCSfm1ldlpfpZ/fFn95D0GZ1XXJWG5lbtOHAQM8KDHkU5YgJ9KU2w14ktF+XfRRRx/1+Fa5nlwujyzr1xFJ1IG+J/q/vrPtNXKv+oW2i4uLi4vLI85vObE7YzcGuxIAAAAASUVORK5CYII=" alt="" width="176" height="176"></a></section>
     <section class="page" id="gallery" hidden><h1>GALLERY</h1><p>Coming soon.</p><a class="back" href="#home" aria-label="HOME" title="HOME"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAACwBAMAAABdmfltAAAAGFBMVEUAAABNOStNOStNOStNOStNOStNOStNOSs/u9l7AAAACHRSTlMAJEltkrbb/1y0/6IAAAQ4SURBVHja7ZrLUtswFIZ/n7jrKly6TgvsQwusYWi7bgo8QKev1SfoBdhDOtlDwcvOpAzeB4j2JLgLJ7GcyPaRrUxLq39DEjLfKIo+nSMB4OLi4uLi4uLyl8czeO/G8+g8nAN4aweIPnPJxOb6OwC8fe7ba+yPdiAAgJ79tDzipUb8c03YBXvvxw9adsHJQJcbNsHUAoDzQB27FfAmANy3TwDgSdMeuLYNIDrEwxEA7NoDvwaAXgh0JQB/2xbYbwLxaKOjycTYAO8Bo8GiFwKgd3bAyw0Aw2MgnmieJcR143z07D6YrL6q4DUBYNAZP23zLCGmG+3J80GHZQkx3QiSF85YlhDXjSQ8S4jtRhKWJUXgJxM3ksTj36gEjr+k2I0kvRBArVUFvKS4oeQQAFZFeXDajSQMS8jEjSSnhZaQiRtJhoWWkJEbBpbkgf0ZNwwsyQPvzrrBt4TM3OBbQoZuJLnJt4RYdUM75G+5tYQKWpScr2AQ5HVcmeDVLDeYlpCxG4olxzmWUJ4bvSB/i+rKbEuIWzeyLXltAo7rhiwqLz05HgQTnO8GyxIq44Yy5CDLEirjhpJ2Vi3RgeNFf8pqcAedjFpCmXUj4PX65xmWaMC11mQnYCTLEg14Y7J3sZJhCZV0o7CWkN4NzlJLtS8ztYTKuqFY8l13LiGtG2dGdx49XftCWjc6ZrcpOktI58aN4TXNQM4OmXRncQ9lkraENHUDUbnrpffZ4E3zG6jpBaUFj7fsciNO1xLK+kWZqLWEpj/KMCwHvZqyhIrbd+aSm7JEAfuNwhal0JI1HfhFcYtSWEu8hgbcyGzfDWqJ0IBDo21YU0uOAEgN+Dq7fWfXkijUgO8v744qLePosN9NloLy+slTWU2Q3pe+VpCoIhfoG95ilcncwL7BfvtC4O7aOthb2RUAbtvXFaZCs9F7b/YEACwe7FidY+/t+vjR1rZN8LJSdbZEafBMaap9UEf/0d6I06cMv2lrVcS1LPpx7a2sA8BuUBLs6QY8/BoCVxd7AvCbgZU5pm0Aw08hANx8A4AdO3NcA4DT0Q51c8ybQA74ZepY3ZUANW2AvWaqZj10AKzbAJMYNaqj/AKwYAUM4EItmiHnr3UM8AKA1PLqqP1DBXADGKaK1u2oCam6bTaAh/TJTm1MKggigLs0WAL16lPhCaW/mfRMwgI4JqmRjNPE4yv/DvyvgT03FXMHF53+5f+zKqI/9eUJt47nDpZuKhz4ESj97+1uc9vopaaFLgZz2nUNRHLAvjBbFYsscFj8f0tTEGrNNv2a4/YdgOV9mZrw1aXpEdaU+/xFMX1g04KHALCSfm1ldlpfpZ/fFn95D0GZ1XXJWG5lbtOHAQM8KDHkU5YgJ9KU2w14ktF+XfRRRx/1+Fa5nlwujyzr1xFJ1IG+J/q/vrPtNXKv+oW2i4uLi4vLI85vObE7YzcGuxIAAAAASUVORK5CYII=" alt="" width="176" height="176"></a></section>
-    <section class="page" id="journal" hidden><h1>JOURNAL</h1><p>Coming soon.</p><a class="back" href="#home" aria-label="HOME" title="HOME"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAACwBAMAAABdmfltAAAAGFBMVEUAAABNOStNOStNOStNOStNOStNOStNOSs/u9l7AAAACHRSTlMAJEltkrbb/1y0/6IAAAQ4SURBVHja7ZrLUtswFIZ/n7jrKly6TgvsQwusYWi7bgo8QKev1SfoBdhDOtlDwcvOpAzeB4j2JLgLJ7GcyPaRrUxLq39DEjLfKIo+nSMB4OLi4uLi4uLyl8czeO/G8+g8nAN4aweIPnPJxOb6OwC8fe7ba+yPdiAAgJ79tDzipUb8c03YBXvvxw9adsHJQJcbNsHUAoDzQB27FfAmANy3TwDgSdMeuLYNIDrEwxEA7NoDvwaAXgh0JQB/2xbYbwLxaKOjycTYAO8Bo8GiFwKgd3bAyw0Aw2MgnmieJcR143z07D6YrL6q4DUBYNAZP23zLCGmG+3J80GHZQkx3QiSF85YlhDXjSQ8S4jtRhKWJUXgJxM3ksTj36gEjr+k2I0kvRBArVUFvKS4oeQQAFZFeXDajSQMS8jEjSSnhZaQiRtJhoWWkJEbBpbkgf0ZNwwsyQPvzrrBt4TM3OBbQoZuJLnJt4RYdUM75G+5tYQKWpScr2AQ5HVcmeDVLDeYlpCxG4olxzmWUJ4bvSB/i+rKbEuIWzeyLXltAo7rhiwqLz05HgQTnO8GyxIq44Yy5CDLEirjhpJ2Vi3RgeNFf8pqcAedjFpCmXUj4PX65xmWaMC11mQnYCTLEg14Y7J3sZJhCZV0o7CWkN4NzlJLtS8ztYTKuqFY8l13LiGtG2dGdx49XftCWjc6ZrcpOktI58aN4TXNQM4OmXRncQ9lkraENHUDUbnrpffZ4E3zG6jpBaUFj7fsciNO1xLK+kWZqLWEpj/KMCwHvZqyhIrbd+aSm7JEAfuNwhal0JI1HfhFcYtSWEu8hgbcyGzfDWqJ0IBDo21YU0uOAEgN+Dq7fWfXkijUgO8v744qLePosN9NloLy+slTWU2Q3pe+VpCoIhfoG95ilcncwL7BfvtC4O7aOthb2RUAbtvXFaZCs9F7b/YEACwe7FidY+/t+vjR1rZN8LJSdbZEafBMaap9UEf/0d6I06cMv2lrVcS1LPpx7a2sA8BuUBLs6QY8/BoCVxd7AvCbgZU5pm0Aw08hANx8A4AdO3NcA4DT0Q51c8ybQA74ZepY3ZUANW2AvWaqZj10AKzbAJMYNaqj/AKwYAUM4EItmiHnr3UM8AKA1PLqqP1DBXADGKaK1u2oCam6bTaAh/TJTm1MKggigLs0WAL16lPhCaW/mfRMwgI4JqmRjNPE4yv/DvyvgT03FXMHF53+5f+zKqI/9eUJt47nDpZuKhz4ESj97+1uc9vopaaFLgZz2nUNRHLAvjBbFYsscFj8f0tTEGrNNv2a4/YdgOV9mZrw1aXpEdaU+/xFMX1g04KHALCSfm1ldlpfpZ/fFn95D0GZ1XXJWG5lbtOHAQM8KDHkU5YgJ9KU2w14ktF+XfRRRx/1+Fa5nlwujyzr1xFJ1IG+J/q/vrPtNXKv+oW2i4uLi4vLI85vObE7YzcGuxIAAAAASUVORK5CYII=" alt="" width="176" height="176"></a></section>
+    <section class="page journal-page" id="journal" hidden aria-labelledby="journal-title">
+      <h1 id="journal-title">JOURNAL</h1>
+      <div id="journal-list-view" class="journal-layout">
+        <nav class="journal-categories" role="tablist" aria-label="掲載ジャンル" aria-orientation="vertical">
+          <button id="journal-tab-notes" class="journal-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="journal-panel" data-category="notes">雑記</button>
+          <button id="journal-tab-novels" class="journal-tab" type="button" role="tab" aria-selected="false" aria-controls="journal-panel" data-category="novels" tabindex="-1">小説</button>
+          <button id="journal-tab-scripts" class="journal-tab" type="button" role="tab" aria-selected="false" aria-controls="journal-panel" data-category="scripts" tabindex="-1">シナリオ</button>
+        </nav>
+        <div id="journal-panel" class="journal-panel" role="tabpanel" tabindex="0" aria-labelledby="journal-tab-notes">
+          <h2 id="journal-category-title">雑記</h2>
+          <ul id="journal-entry-list" class="journal-entry-list"></ul>
+          <p id="journal-empty" class="journal-empty">まだ記事はありません。</p>
+        </div>
+      </div>
+      <article id="journal-reader" class="journal-reader" hidden aria-labelledby="journal-reader-title">
+        <a class="journal-return" href="#journal">← JOURNALの一覧へ</a>
+        <p id="journal-reader-date" class="journal-reader-date"></p>
+        <h2 id="journal-reader-title"></h2>
+        <div id="journal-reader-body" class="journal-reader-body"></div>
+      </article>
+      <a class="back" href="#home" aria-label="HOME" title="HOME"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAACwBAMAAABdmfltAAAAGFBMVEUAAABNOStNOStNOStNOStNOStNOStNOSs/u9l7AAAACHRSTlMAJEltkrbb/1y0/6IAAAQ4SURBVHja7ZrLUtswFIZ/n7jrKly6TgvsQwusYWi7bgo8QKev1SfoBdhDOtlDwcvOpAzeB4j2JLgLJ7GcyPaRrUxLq39DEjLfKIo+nSMB4OLi4uLi4uLyl8czeO/G8+g8nAN4aweIPnPJxOb6OwC8fe7ba+yPdiAAgJ79tDzipUb8c03YBXvvxw9adsHJQJcbNsHUAoDzQB27FfAmANy3TwDgSdMeuLYNIDrEwxEA7NoDvwaAXgh0JQB/2xbYbwLxaKOjycTYAO8Bo8GiFwKgd3bAyw0Aw2MgnmieJcR143z07D6YrL6q4DUBYNAZP23zLCGmG+3J80GHZQkx3QiSF85YlhDXjSQ8S4jtRhKWJUXgJxM3ksTj36gEjr+k2I0kvRBArVUFvKS4oeQQAFZFeXDajSQMS8jEjSSnhZaQiRtJhoWWkJEbBpbkgf0ZNwwsyQPvzrrBt4TM3OBbQoZuJLnJt4RYdUM75G+5tYQKWpScr2AQ5HVcmeDVLDeYlpCxG4olxzmWUJ4bvSB/i+rKbEuIWzeyLXltAo7rhiwqLz05HgQTnO8GyxIq44Yy5CDLEirjhpJ2Vi3RgeNFf8pqcAedjFpCmXUj4PX65xmWaMC11mQnYCTLEg14Y7J3sZJhCZV0o7CWkN4NzlJLtS8ztYTKuqFY8l13LiGtG2dGdx49XftCWjc6ZrcpOktI58aN4TXNQM4OmXRncQ9lkraENHUDUbnrpffZ4E3zG6jpBaUFj7fsciNO1xLK+kWZqLWEpj/KMCwHvZqyhIrbd+aSm7JEAfuNwhal0JI1HfhFcYtSWEu8hgbcyGzfDWqJ0IBDo21YU0uOAEgN+Dq7fWfXkijUgO8v744qLePosN9NloLy+slTWU2Q3pe+VpCoIhfoG95ilcncwL7BfvtC4O7aOthb2RUAbtvXFaZCs9F7b/YEACwe7FidY+/t+vjR1rZN8LJSdbZEafBMaap9UEf/0d6I06cMv2lrVcS1LPpx7a2sA8BuUBLs6QY8/BoCVxd7AvCbgZU5pm0Aw08hANx8A4AdO3NcA4DT0Q51c8ybQA74ZepY3ZUANW2AvWaqZj10AKzbAJMYNaqj/AKwYAUM4EItmiHnr3UM8AKA1PLqqP1DBXADGKaK1u2oCam6bTaAh/TJTm1MKggigLs0WAL16lPhCaW/mfRMwgI4JqmRjNPE4yv/DvyvgT03FXMHF53+5f+zKqI/9eUJt47nDpZuKhz4ESj97+1uc9vopaaFLgZz2nUNRHLAvjBbFYsscFj8f0tTEGrNNv2a4/YdgOV9mZrw1aXpEdaU+/xFMX1g04KHALCSfm1ldlpfpZ/fFn95D0GZ1XXJWG5lbtOHAQM8KDHkU5YgJ9KU2w14ktF+XfRRRx/1+Fa5nlwujyzr1xFJ1IG+J/q/vrPtNXKv+oW2i4uLi4vLI85vObE7YzcGuxIAAAAASUVORK5CYII=" alt="" width="176" height="176"></a>
+    </section>
     <section class="page about-page" id="about" hidden aria-labelledby="about-title">
       <h1 id="about-title">ABOUT</h1>
       <div class="about-main">
@@ -193,14 +258,22 @@
       const pages = ['works', 'gallery', 'journal', 'about', 'contact'];
       const home = document.getElementById('home');
       function showPage() {
-        const requestedPage = location.hash.substring(1).toLowerCase();
-        const page = requestedPage === 'diary' ? 'journal' : requestedPage;
-        const selected = pages.includes(page) ? page : '';
+        const requestedPage = location.hash.substring(1);
+        const page = requestedPage.toLowerCase() === 'diary' ? 'journal' : requestedPage;
+        let journalArticleId = '';
+        if (page.startsWith('journal/')) {
+          try { journalArticleId = decodeURIComponent(page.slice(8)); }
+          catch (_) { journalArticleId = ''; }
+        }
+        const selected = page === 'journal' || page.startsWith('journal/') ? 'journal'
+          : (pages.includes(page) ? page : '');
         home.hidden = !!selected;
         document.querySelector('.site').classList.toggle('about-view', selected === 'about');
         document.querySelector('.site').classList.toggle('contact-view', selected === 'contact');
+        document.querySelector('.site').classList.toggle('journal-view', selected === 'journal');
         for (const id of pages) document.getElementById(id).hidden = id !== selected;
-        document.title = (selected ? selected.toUpperCase() + ' | ' : '') + '紅水堂 | KUREMIZUDOH';
+        const shownArticle = selected === 'journal' ? renderJournalPage(journalArticleId) : null;
+        document.title = (shownArticle ? shownArticle.title + ' | JOURNAL | ' : selected ? selected.toUpperCase() + ' | ' : '') + '紅水堂 | KUREMIZUDOH';
         window.scrollTo(0, 0);
       }
       const contactForm = document.getElementById('contact-form');
@@ -237,6 +310,99 @@
           contactSubmit.disabled = false;
         }
       });
+
+      /*
+       * JOURNAL entries: add one object when publishing an article.
+       * category: notes (雑記), novels (小説), scripts (シナリオ)
+       * ISO dates are sorted newest-first within each category.
+       * Example (do not publish until a real article is supplied):
+       * {id:"unique-slug",category:"notes",title:"記事名",date:"2026-12-21",
+       *  blocks:[{type:"p",text:"本文第一段落"},{type:"p",text:"本文第二段落"}]}
+       * "h3" and "divider" block types are also supported.
+       */
+      const journalEntries = [];
+      const journalCategories = [
+        {id:'notes',label:'雑記'},
+        {id:'novels',label:'小説'},
+        {id:'scripts',label:'シナリオ'}
+      ];
+      let activeJournalCategory = 'notes';
+      const journalTabs = [...document.querySelectorAll('.journal-tab')];
+      const journalListView = document.getElementById('journal-list-view');
+      const journalList = document.getElementById('journal-entry-list');
+      const journalEmpty = document.getElementById('journal-empty');
+      const journalPanel = document.getElementById('journal-panel');
+      const journalReader = document.getElementById('journal-reader');
+      const journalReaderBody = document.getElementById('journal-reader-body');
+      const journalDate = document.getElementById('journal-reader-date');
+      const journalTitle = document.getElementById('journal-reader-title');
+      function renderJournalCategory(category) {
+        if (!journalCategories.some(item => item.id === category)) return;
+        activeJournalCategory = category;
+        journalTabs.forEach(tab => {
+          const selected = tab.dataset.category === category;
+          tab.classList.toggle('is-active', selected);
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          if (selected) journalPanel.setAttribute('aria-labelledby', tab.id);
+        });
+        document.getElementById('journal-category-title').textContent =
+          journalCategories.find(item => item.id === category).label;
+        const entries = journalEntries.filter(item => item.category === category)
+          .sort((a,b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title, 'ja'));
+        journalList.replaceChildren();
+        entries.forEach(item => {
+          const li = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = '#journal/' + encodeURIComponent(item.id);
+          const title = document.createElement('span');
+          title.className = 'journal-entry-title';
+          title.textContent = item.title;
+          const date = document.createElement('time');
+          date.className = 'journal-entry-date';
+          date.dateTime = item.date;
+          date.textContent = item.date.replaceAll('-', '.');
+          link.append(title, date);
+          li.append(link);
+          journalList.append(li);
+        });
+        journalEmpty.hidden = entries.length !== 0;
+      }
+      function renderJournalPage(articleId) {
+        const article = journalEntries.find(item => item.id === articleId);
+        journalListView.hidden = Boolean(article);
+        journalReader.hidden = !article;
+        if (!article) {
+          renderJournalCategory(activeJournalCategory);
+          return null;
+        }
+        activeJournalCategory = article.category;
+        journalTitle.textContent = article.title;
+        journalDate.textContent = article.date.replaceAll('-', '.');
+        journalReaderBody.replaceChildren();
+        (article.blocks || []).forEach(block => {
+          const type = block.type === 'h3' ? 'h3' : block.type === 'divider' ? 'hr' : 'p';
+          const element = document.createElement(type);
+          if (type !== 'hr') element.textContent = block.text || '';
+          journalReaderBody.append(element);
+        });
+        return article;
+      }
+      journalTabs.forEach((tab,index) => {
+        tab.addEventListener('click', () => renderJournalCategory(tab.dataset.category));
+        tab.addEventListener('keydown', event => {
+          let nextIndex = index;
+          if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (index + 1) % journalTabs.length;
+          else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = (index - 1 + journalTabs.length) % journalTabs.length;
+          else if (event.key === 'Home') nextIndex = 0;
+          else if (event.key === 'End') nextIndex = journalTabs.length - 1;
+          else return;
+          event.preventDefault();
+          journalTabs[nextIndex].focus();
+          renderJournalCategory(journalTabs[nextIndex].dataset.category);
+        });
+      });
+      renderJournalCategory(activeJournalCategory);
       window.addEventListener('hashchange', showPage);
       showPage();
     })();
