@@ -168,6 +168,13 @@
     /* Japanese vertical manuscript reader for the novel. */
     .journal-reader {max-width:760px}
     .page .journal-reader-author {margin:-17px 0 26px;color:#54463a;text-align:right;font:14px/1.9 "Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif}
+    /* Quiet notice below the title and byline, shared by novels and screenplays. */
+    .journal-disclaimer {margin:0 0 30px;max-width:720px}
+    .page .journal-disclaimer p {margin:0 0 6px;color:#6b5c50;font:12px/1.95 "Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;letter-spacing:.025em;text-align:left}
+    @media (max-width:560px) {
+      .journal-disclaimer {margin-bottom:24px}
+      .page .journal-disclaimer p {font-size:11.5px;line-height:1.95}
+    }
     .journal-reader-controls {display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:0 0 14px}
     .journal-orientation-toggle {background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 3px;color:#534339;font:12px/1.7 "Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;cursor:pointer}
     .journal-orientation-toggle:hover,.journal-orientation-toggle:focus-visible {color:var(--vermilion);border-color:var(--vermilion)}
@@ -259,6 +266,10 @@
         <p id="journal-reader-date" class="journal-reader-date"></p>
         <h2 id="journal-reader-title"></h2>
         <p id="journal-reader-author" class="journal-reader-author"></p>
+        <div id="journal-disclaimer" class="journal-disclaimer" aria-label="作品についての注意書き" hidden>
+          <p>本作品はフィクションです。登場する人物・団体・事件は、実在のものとは関係ありません。</p>
+          <p>作中で語られる思想・信条は、必ずしも著者自身の見解を反映するものではありません。</p>
+        </div>
         <div id="journal-reader-controls" class="journal-reader-controls">
           <button id="journal-orientation-toggle" class="journal-orientation-toggle" type="button">横書きに切り替える</button>
           <span id="journal-reading-hint" class="journal-reading-hint">横方向にスクロールしてお読みください</span>
@@ -435,6 +446,7 @@
       let activeArticleRequest = 0;
       let preferVerticalReading = true;
       const readerAuthor = document.getElementById('journal-reader-author');
+      const journalDisclaimer = document.getElementById('journal-disclaimer');
       const readerControls = document.getElementById('journal-reader-controls');
       const readerToggle = document.getElementById('journal-orientation-toggle');
       const readerHint = document.getElementById('journal-reading-hint');
@@ -547,6 +559,7 @@
         journalDate.textContent = article.date ? article.date.replaceAll('-', '.') : '';
         readerAuthor.textContent = article.author || '';
         readerAuthor.hidden = !article.author;
+        journalDisclaimer.hidden = !(article.category === 'novels' || article.category === 'scripts');
         readerControls.hidden = !article.vertical;
         journalReaderBody.classList.toggle('is-screenplay', article.category === 'scripts');
         setJournalWritingMode(article.vertical !== false && preferVerticalReading);
