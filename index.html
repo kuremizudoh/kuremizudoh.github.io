@@ -263,8 +263,7 @@
       <div id="journal-list-view" class="journal-layout">
         <nav class="journal-categories" role="tablist" aria-label="掲載ジャンル" aria-orientation="vertical">
           <button id="journal-tab-notes" class="journal-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="journal-panel" data-category="notes">雑記</button>
-          <button id="journal-tab-novels" class="journal-tab" type="button" role="tab" aria-selected="false" aria-controls="journal-panel" data-category="novels" tabindex="-1">小説</button>
-          <button id="journal-tab-scripts" class="journal-tab" type="button" role="tab" aria-selected="false" aria-controls="journal-panel" data-category="scripts" tabindex="-1">シナリオ</button>
+          <button id="journal-tab-creative" class="journal-tab" type="button" role="tab" aria-selected="false" aria-controls="journal-panel" data-category="creative" tabindex="-1">創作</button>
         </nav>
         <div id="journal-panel" class="journal-panel" role="tabpanel" tabindex="0" aria-labelledby="journal-tab-notes">
           <h2 id="journal-category-title">雑記</h2>
@@ -406,13 +405,12 @@
          date:'2026-12-21',vertical:false,blocks:[{type:'p',text:"今年の初夏ごろから仕事を絞っております。昨年・一昨年の反動のようなものです。\nそれに合わせてSNSデトックスもすることにしました。\n半分くらいネットがリアルみたいな感覚になりかけていたので、ちょうど良い機会でした。\nただそうすると、脳内のアレコレをアウトプットをする場がなくなってしまうのでHPを作成した次第です。\nXの方は投稿やタイムラインの閲覧は極力控えていますが、チャットのご連絡があれば気づけるようになっております。\n\n今後ともよろしくお願いいたします。"}]},
         {id:'jikan-wo-hensai-shimasu',category:'novels',title:'時間を返済します',
          date:'2026-12-21',author:'紅水康介',vertical:true,contentFile:'journal/jikan-wo-hensai-shimasu.json'},
-        {id:'sakuga',category:'scripts',title:'ｓａｋｕｇａ',
+        {id:'sakuga',category:'scripts',title:'ｓａｋｕｇａ',listTitle:'sakuga',
          date:'2026-12-21',author:'紅水康介',vertical:true,compressed:true,contentFile:'journal/sakuga.json.gz'}
       ];
       const journalCategories = [
         {id:'notes',label:'雑記'},
-        {id:'novels',label:'小説'},
-        {id:'scripts',label:'シナリオ'}
+        {id:'creative',label:'創作'}
       ];
       let activeJournalCategory = 'notes';
       const journalTabs = [...document.querySelectorAll('.journal-tab')];
@@ -436,8 +434,15 @@
         });
         document.getElementById('journal-category-title').textContent =
           journalCategories.find(item => item.id === category).label;
-        const entries = journalEntries.filter(item => item.category === category)
-          .sort((a,b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title, 'ja'));
+        const entries = journalEntries.filter(item =>
+          category === 'creative'
+            ? (item.category === 'novels' || item.category === 'scripts')
+            : item.category === 'notes'
+        ).sort((a,b) =>
+          b.date.localeCompare(a.date) ||
+          ((a.category === 'novels' ? 0 : 1) - (b.category === 'novels' ? 0 : 1)) ||
+          a.title.localeCompare(b.title, 'ja')
+        );
         journalList.replaceChildren();
         entries.forEach(item => {
           const li = document.createElement('li');
@@ -445,7 +450,10 @@
           link.href = '#journal/' + encodeURIComponent(item.id);
           const title = document.createElement('span');
           title.className = 'journal-entry-title';
-          title.textContent = '『' + item.title + '』';
+          const displayTitle = item.listTitle || item.title;
+          title.textContent = item.category === 'novels' ? '小説『' + displayTitle + '』'
+            : item.category === 'scripts' ? 'シナリオ『' + displayTitle + '』'
+            : '『' + displayTitle + '』';
           const date = document.createElement('time');
           date.className = 'journal-entry-date';
           date.dateTime = item.date;
@@ -568,7 +576,7 @@
           renderJournalCategory(activeJournalCategory);
           return null;
         }
-        activeJournalCategory = article.category;
+        activeJournalCategory = article.category === 'notes' ? 'notes' : 'creative';
         journalTitle.textContent = article.title;
         journalDate.textContent = article.date ? article.date.replaceAll('-', '.') : '';
         readerAuthor.textContent = article.author || '';
