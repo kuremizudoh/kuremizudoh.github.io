@@ -164,6 +164,32 @@
       .journal-reader-body {font-size:14px;line-height:2.25}
     }
     @media (prefers-reduced-motion:reduce) {.journal-tab {transition:none}}
+
+    /* Japanese vertical manuscript reader for the novel. */
+    .journal-reader {max-width:760px}
+    .page .journal-reader-author {margin:-17px 0 26px;color:#54463a;text-align:right;font:14px/1.9 "Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif}
+    .journal-reader-controls {display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:0 0 14px}
+    .journal-orientation-toggle {background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 3px;color:#534339;font:12px/1.7 "Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;cursor:pointer}
+    .journal-orientation-toggle:hover,.journal-orientation-toggle:focus-visible {color:var(--vermilion);border-color:var(--vermilion)}
+    .journal-reading-hint {font:11px/1.7 "Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;color:#807366}
+    .journal-reader-body.is-vertical {display:block;box-sizing:border-box;width:100%;height:clamp(380px,70svh,720px);padding:18px 22px;overflow-x:auto;overflow-y:hidden;writing-mode:vertical-rl;text-orientation:mixed;line-break:strict;word-break:normal;overflow-wrap:anywhere;line-height:2.1;letter-spacing:.04em;border-top:1px solid var(--line);border-bottom:1px solid var(--line);scrollbar-color:#ab9a89 transparent;overscroll-behavior-x:contain}
+    .page .journal-reader-body.is-vertical p {display:block;margin:0 0 0 1.12em;color:#332922;font:inherit;line-height:inherit;letter-spacing:inherit;text-indent:0;white-space:pre-wrap}
+    .page .journal-reader-body.is-vertical p.is-indented {text-indent:1em}
+    .journal-reader-body.is-vertical .journal-paragraph-space {display:block;inline-size:100%;block-size:1em}
+    .page .journal-reader-body.is-vertical .journal-end,.page .journal-reader-body.is-vertical .journal-colophon {text-align:end}
+    .page .journal-reader-body.is-vertical .journal-colophon {font-size:.85em;color:#746458}
+    .journal-reader-body.is-horizontal {box-sizing:border-box;width:100%;height:auto;min-height:200px;padding:16px 0;overflow:visible;writing-mode:horizontal-tb;line-height:2.25;letter-spacing:.045em}
+    .page .journal-reader-body.is-horizontal p {margin:0 0 .6em;white-space:pre-wrap;color:#332922;font:inherit;line-height:inherit;letter-spacing:inherit;text-indent:0}
+    .page .journal-reader-body.is-horizontal p.is-indented {text-indent:1em}
+    .journal-reader-body.is-horizontal .journal-paragraph-space {height:1.4em}
+    .journal-reader-body.is-horizontal .journal-end,.journal-reader-body.is-horizontal .journal-colophon {text-align:right}
+    .journal-reader-body.is-horizontal .journal-colophon {font-size:.85em;color:#746458}
+    @media(max-width:560px) {
+      .journal-reader-controls {gap:8px}
+      .journal-reading-hint {font-size:10px}
+      .journal-reader-body.is-vertical {height:clamp(340px,68svh,640px);padding:12px 10px;font-size:15px;line-height:1.95}
+      .journal-reader-body.is-horizontal {font-size:15px;line-height:2.2}
+    }
     @media (prefers-reduced-motion:reduce) {
       html {scroll-behavior:auto}
       .menu a {transition:none}
@@ -205,7 +231,12 @@
         <a class="journal-return" href="#journal">← JOURNALの一覧へ</a>
         <p id="journal-reader-date" class="journal-reader-date"></p>
         <h2 id="journal-reader-title"></h2>
-        <div id="journal-reader-body" class="journal-reader-body"></div>
+        <p id="journal-reader-author" class="journal-reader-author"></p>
+        <div id="journal-reader-controls" class="journal-reader-controls">
+          <button id="journal-orientation-toggle" class="journal-orientation-toggle" type="button">横書きに切り替える</button>
+          <span id="journal-reading-hint" class="journal-reading-hint">横方向にスクロールしてお読みください</span>
+        </div>
+        <div id="journal-reader-body" class="journal-reader-body is-vertical" tabindex="0" role="region" aria-label="小説本文（縦書き）"></div>
       </article>
       <a class="back" href="#home" aria-label="HOME" title="HOME"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAACwBAMAAABdmfltAAAAGFBMVEUAAABNOStNOStNOStNOStNOStNOStNOSs/u9l7AAAACHRSTlMAJEltkrbb/1y0/6IAAAQ4SURBVHja7ZrLUtswFIZ/n7jrKly6TgvsQwusYWi7bgo8QKev1SfoBdhDOtlDwcvOpAzeB4j2JLgLJ7GcyPaRrUxLq39DEjLfKIo+nSMB4OLi4uLi4uLyl8czeO/G8+g8nAN4aweIPnPJxOb6OwC8fe7ba+yPdiAAgJ79tDzipUb8c03YBXvvxw9adsHJQJcbNsHUAoDzQB27FfAmANy3TwDgSdMeuLYNIDrEwxEA7NoDvwaAXgh0JQB/2xbYbwLxaKOjycTYAO8Bo8GiFwKgd3bAyw0Aw2MgnmieJcR143z07D6YrL6q4DUBYNAZP23zLCGmG+3J80GHZQkx3QiSF85YlhDXjSQ8S4jtRhKWJUXgJxM3ksTj36gEjr+k2I0kvRBArVUFvKS4oeQQAFZFeXDajSQMS8jEjSSnhZaQiRtJhoWWkJEbBpbkgf0ZNwwsyQPvzrrBt4TM3OBbQoZuJLnJt4RYdUM75G+5tYQKWpScr2AQ5HVcmeDVLDeYlpCxG4olxzmWUJ4bvSB/i+rKbEuIWzeyLXltAo7rhiwqLz05HgQTnO8GyxIq44Yy5CDLEirjhpJ2Vi3RgeNFf8pqcAedjFpCmXUj4PX65xmWaMC11mQnYCTLEg14Y7J3sZJhCZV0o7CWkN4NzlJLtS8ztYTKuqFY8l13LiGtG2dGdx49XftCWjc6ZrcpOktI58aN4TXNQM4OmXRncQ9lkraENHUDUbnrpffZ4E3zG6jpBaUFj7fsciNO1xLK+kWZqLWEpj/KMCwHvZqyhIrbd+aSm7JEAfuNwhal0JI1HfhFcYtSWEu8hgbcyGzfDWqJ0IBDo21YU0uOAEgN+Dq7fWfXkijUgO8v744qLePosN9NloLy+slTWU2Q3pe+VpCoIhfoG95ilcncwL7BfvtC4O7aOthb2RUAbtvXFaZCs9F7b/YEACwe7FidY+/t+vjR1rZN8LJSdbZEafBMaap9UEf/0d6I06cMv2lrVcS1LPpx7a2sA8BuUBLs6QY8/BoCVxd7AvCbgZU5pm0Aw08hANx8A4AdO3NcA4DT0Q51c8ybQA74ZepY3ZUANW2AvWaqZj10AKzbAJMYNaqj/AKwYAUM4EItmiHnr3UM8AKA1PLqqP1DBXADGKaK1u2oCam6bTaAh/TJTm1MKggigLs0WAL16lPhCaW/mfRMwgI4JqmRjNPE4yv/DvyvgT03FXMHF53+5f+zKqI/9eUJt47nDpZuKhz4ESj97+1uc9vopaaFLgZz2nUNRHLAvjBbFYsscFj8f0tTEGrNNv2a4/YdgOV9mZrw1aXpEdaU+/xFMX1g04KHALCSfm1ldlpfpZ/fFn95D0GZ1XXJWG5lbtOHAQM8KDHkU5YgJ9KU2w14ktF+XfRRRx/1+Fa5nlwujyzr1xFJ1IG+J/q/vrPtNXKv+oW2i4uLi4vLI85vObE7YzcGuxIAAAAASUVORK5CYII=" alt="" width="176" height="176"></a>
     </section>
@@ -320,7 +351,10 @@
        *  blocks:[{type:"p",text:"本文第一段落"},{type:"p",text:"本文第二段落"}]}
        * "h3" and "divider" block types are also supported.
        */
-      const journalEntries = [];
+      const journalEntries = [
+        {id:'jikan-wo-hensai-shimasu',category:'novels',title:'時間を返済します',
+         date:'2026-12-21',author:'紅水康介',vertical:true,contentFile:'journal/jikan-wo-hensai-shimasu.json'}
+      ];
       const journalCategories = [
         {id:'notes',label:'雑記'},
         {id:'novels',label:'小説'},
@@ -368,8 +402,69 @@
         });
         journalEmpty.hidden = entries.length !== 0;
       }
+
+      let activeArticleRequest = 0;
+      let preferVerticalReading = true;
+      const readerAuthor = document.getElementById('journal-reader-author');
+      const readerControls = document.getElementById('journal-reader-controls');
+      const readerToggle = document.getElementById('journal-orientation-toggle');
+      const readerHint = document.getElementById('journal-reading-hint');
+      const articleCache = new Map();
+      function setJournalWritingMode(vertical) {
+        preferVerticalReading = vertical;
+        journalReaderBody.classList.toggle('is-vertical', vertical);
+        journalReaderBody.classList.toggle('is-horizontal', !vertical);
+        readerToggle.textContent = vertical ? '横書きに切り替える' : '縦書きに切り替える';
+        readerHint.textContent = vertical ? '横方向にスクロールしてお読みください' : '下方向にスクロールしてお読みください';
+        journalReaderBody.setAttribute('aria-label', vertical ? '小説本文（縦書き）' : '小説本文（横書き）');
+        journalReaderBody.scrollLeft = 0;
+      }
+      readerToggle.addEventListener('click', () => setJournalWritingMode(!preferVerticalReading));
+      journalReaderBody.addEventListener('wheel', event => {
+        if (!preferVerticalReading || event.ctrlKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+        if (journalReaderBody.scrollWidth <= journalReaderBody.clientWidth + 1) return;
+        event.preventDefault();
+        journalReaderBody.scrollLeft -= event.deltaY;
+      }, {passive:false});
+      async function loadJournalContent(article, requestId) {
+        try {
+          if (!articleCache.has(article.contentFile)) {
+            const response = await fetch(article.contentFile);
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            const data = await response.json();
+            if (!Array.isArray(data.blocks) || data.title !== article.title) throw new Error('Invalid article content');
+            articleCache.set(article.contentFile, data);
+          }
+          if (requestId !== activeArticleRequest) return;
+          const data = articleCache.get(article.contentFile);
+          journalReaderBody.replaceChildren();
+          data.blocks.forEach(block => {
+            if (block.type === 'spacer') {
+              const space = document.createElement('div');
+              space.className = 'journal-paragraph-space';
+              space.setAttribute('aria-hidden','true');
+              journalReaderBody.append(space);
+              return;
+            }
+            const element = document.createElement('p');
+            if (block.indent) element.classList.add('is-indented');
+            if (block.type === 'end' || block.type === 'colophon') element.classList.add('journal-'+block.type);
+            element.textContent = block.text || '';
+            journalReaderBody.append(element);
+          });
+          journalReaderBody.scrollLeft = 0;
+        } catch (error) {
+          if (requestId === activeArticleRequest) {
+            journalReaderBody.replaceChildren();
+            const warning = document.createElement('p');
+            warning.textContent = '本文を読み込めませんでした。ページを再読み込みしてお試しください。';
+            journalReaderBody.append(warning);
+          }
+        }
+      }
       function renderJournalPage(articleId) {
         const article = journalEntries.find(item => item.id === articleId);
+        const requestId = ++activeArticleRequest;
         journalListView.hidden = Boolean(article);
         journalReader.hidden = !article;
         if (!article) {
@@ -378,14 +473,25 @@
         }
         activeJournalCategory = article.category;
         journalTitle.textContent = article.title;
-        journalDate.textContent = article.date.replaceAll('-', '.');
+        journalDate.textContent = article.date ? article.date.replaceAll('-', '.') : '';
+        readerAuthor.textContent = article.author || '';
+        readerAuthor.hidden = !article.author;
+        readerControls.hidden = !article.vertical;
+        setJournalWritingMode(article.vertical !== false && preferVerticalReading);
         journalReaderBody.replaceChildren();
-        (article.blocks || []).forEach(block => {
-          const type = block.type === 'h3' ? 'h3' : block.type === 'divider' ? 'hr' : 'p';
-          const element = document.createElement(type);
-          if (type !== 'hr') element.textContent = block.text || '';
-          journalReaderBody.append(element);
-        });
+        if (article.contentFile) {
+          const status = document.createElement('p');
+          status.textContent = '本文を読み込んでいます…';
+          journalReaderBody.append(status);
+          loadJournalContent(article, requestId);
+        } else {
+          (article.blocks || []).forEach(block => {
+            const type = block.type === 'h3' ? 'h3' : block.type === 'divider' ? 'hr' : 'p';
+            const element = document.createElement(type);
+            if (type !== 'hr') element.textContent = block.text || '';
+            journalReaderBody.append(element);
+          });
+        }
         return article;
       }
       journalTabs.forEach((tab,index) => {
