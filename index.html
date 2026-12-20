@@ -391,7 +391,7 @@
           link.href = '#journal/' + encodeURIComponent(item.id);
           const title = document.createElement('span');
           title.className = 'journal-entry-title';
-          title.textContent = item.title;
+          title.textContent = (item.category === 'novels' || item.category === 'scripts') ? '『' + item.title + '』' : item.title;
           const date = document.createElement('time');
           date.className = 'journal-entry-date';
           date.dateTime = item.date;
