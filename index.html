@@ -271,22 +271,6 @@
           <p id="journal-empty" class="journal-empty">まだ記事はありません。</p>
         </div>
       </div>
-      <article id="journal-reader" class="journal-reader" hidden aria-labelledby="journal-reader-title">
-        <a class="journal-return" href="#journal">← JOURNALの一覧へ</a>
-        <p id="journal-reader-date" class="journal-reader-date"></p>
-        <h2 id="journal-reader-title"></h2>
-        <p id="journal-reader-author" class="journal-reader-author"></p>
-        <div id="journal-disclaimer" class="journal-disclaimer" aria-label="作品についての注意書き" hidden>
-          <p>本作品はフィクションです。登場する人物・団体・事件は、実在のものとは関係ありません。</p>
-          <p>作中で語られる思想・信条は、必ずしも著者自身の見解を反映するものではありません。</p>
-          <p>転載・引用はお控えください。</p>
-        </div>
-        <div id="journal-reader-controls" class="journal-reader-controls">
-          <button id="journal-orientation-toggle" class="journal-orientation-toggle" type="button">横書きに切り替える</button>
-          <span id="journal-reading-hint" class="journal-reading-hint">横方向にスクロールしてお読みください</span>
-        </div>
-        <div id="journal-reader-body" class="journal-reader-body is-vertical" tabindex="0" role="region" aria-label="小説本文（縦書き）"></div>
-      </article>
       <a class="back" href="#home" aria-label="HOME" title="HOME"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAACwBAMAAABdmfltAAAAGFBMVEUAAABNOStNOStNOStNOStNOStNOStNOSs/u9l7AAAACHRSTlMAJEltkrbb/1y0/6IAAAQ4SURBVHja7ZrLUtswFIZ/n7jrKly6TgvsQwusYWi7bgo8QKev1SfoBdhDOtlDwcvOpAzeB4j2JLgLJ7GcyPaRrUxLq39DEjLfKIo+nSMB4OLi4uLi4uLyl8czeO/G8+g8nAN4aweIPnPJxOb6OwC8fe7ba+yPdiAAgJ79tDzipUb8c03YBXvvxw9adsHJQJcbNsHUAoDzQB27FfAmANy3TwDgSdMeuLYNIDrEwxEA7NoDvwaAXgh0JQB/2xbYbwLxaKOjycTYAO8Bo8GiFwKgd3bAyw0Aw2MgnmieJcR143z07D6YrL6q4DUBYNAZP23zLCGmG+3J80GHZQkx3QiSF85YlhDXjSQ8S4jtRhKWJUXgJxM3ksTj36gEjr+k2I0kvRBArVUFvKS4oeQQAFZFeXDajSQMS8jEjSSnhZaQiRtJhoWWkJEbBpbkgf0ZNwwsyQPvzrrBt4TM3OBbQoZuJLnJt4RYdUM75G+5tYQKWpScr2AQ5HVcmeDVLDeYlpCxG4olxzmWUJ4bvSB/i+rKbEuIWzeyLXltAo7rhiwqLz05HgQTnO8GyxIq44Yy5CDLEirjhpJ2Vi3RgeNFf8pqcAedjFpCmXUj4PX65xmWaMC11mQnYCTLEg14Y7J3sZJhCZV0o7CWkN4NzlJLtS8ztYTKuqFY8l13LiGtG2dGdx49XftCWjc6ZrcpOktI58aN4TXNQM4OmXRncQ9lkraENHUDUbnrpffZ4E3zG6jpBaUFj7fsciNO1xLK+kWZqLWEpj/KMCwHvZqyhIrbd+aSm7JEAfuNwhal0JI1HfhFcYtSWEu8hgbcyGzfDWqJ0IBDo21YU0uOAEgN+Dq7fWfXkijUgO8v744qLePosN9NloLy+slTWU2Q3pe+VpCoIhfoG95ilcncwL7BfvtC4O7aOthb2RUAbtvXFaZCs9F7b/YEACwe7FidY+/t+vjR1rZN8LJSdbZEafBMaap9UEf/0d6I06cMv2lrVcS1LPpx7a2sA8BuUBLs6QY8/BoCVxd7AvCbgZU5pm0Aw08hANx8A4AdO3NcA4DT0Q51c8ybQA74ZepY3ZUANW2AvWaqZj10AKzbAJMYNaqj/AKwYAUM4EItmiHnr3UM8AKA1PLqqP1DBXADGKaK1u2oCam6bTaAh/TJTm1MKggigLs0WAL16lPhCaW/mfRMwgI4JqmRjNPE4yv/DvyvgT03FXMHF53+5f+zKqI/9eUJt47nDpZuKhz4ESj97+1uc9vopaaFLgZz2nUNRHLAvjBbFYsscFj8f0tTEGrNNv2a4/YdgOV9mZrw1aXpEdaU+/xFMX1g04KHALCSfm1ldlpfpZ/fFn95D0GZ1XXJWG5lbtOHAQM8KDHkU5YgJ9KU2w14ktF+XfRRRx/1+Fa5nlwujyzr1xFJ1IG+J/q/vrPtNXKv+oW2i4uLi4vLI85vObE7YzcGuxIAAAAASUVORK5CYII=" alt="" width="176" height="176"></a>
     </section>
     <section class="page about-page" id="about" hidden aria-labelledby="about-title">
@@ -400,28 +384,13 @@
        *  blocks:[{type:"p",text:"本文第一段落"},{type:"p",text:"本文第二段落"}]}
        * "h3" and "divider" block types are also supported.
        */
-      const journalEntries = [
-        {id:'sns-detox',category:'notes',title:'SNSデトックス中。',
-         date:'2026-12-21',vertical:false,blocks:[{type:'p',text:"今年の初夏ごろから仕事を絞っております。昨年・一昨年の反動のようなものです。\nそれに合わせてSNSデトックスもすることにしました。\n半分くらいネットがリアルみたいな感覚になりかけていたので、ちょうど良い機会でした。\nただそうすると、脳内のアレコレをアウトプットをする場がなくなってしまうのでHPを作成した次第です。\nXの方は投稿やタイムラインの閲覧は極力控えていますが、チャットのご連絡があれば気づけるようになっております。\n\n今後ともよろしくお願いいたします。"}]},
-        {id:'jikan-wo-hensai-shimasu',category:'novels',title:'時間を返済します',
-         date:'2026-12-21',author:'紅水康介',vertical:true,contentFile:'journal/jikan-wo-hensai-shimasu.json'},
-        {id:'sakuga',category:'scripts',title:'ｓａｋｕｇａ',listTitle:'sakuga',
-         date:'2026-12-21',author:'紅水康介',vertical:true,compressed:true,contentFile:'journal/sakuga.json.gz'}
-      ];
       const journalCategories = [
         {id:'notes',label:'雑記'},
         {id:'creative',label:'創作'}
       ];
       let activeJournalCategory = 'notes';
       const journalTabs = [...document.querySelectorAll('.journal-tab')];
-      const journalListView = document.getElementById('journal-list-view');
-      const journalList = document.getElementById('journal-entry-list');
-      const journalEmpty = document.getElementById('journal-empty');
       const journalPanel = document.getElementById('journal-panel');
-      const journalReader = document.getElementById('journal-reader');
-      const journalReaderBody = document.getElementById('journal-reader-body');
-      const journalDate = document.getElementById('journal-reader-date');
-      const journalTitle = document.getElementById('journal-reader-title');
       function renderJournalCategory(category) {
         if (!journalCategories.some(item => item.id === category)) return;
         activeJournalCategory = category;
@@ -434,173 +403,13 @@
         });
         document.getElementById('journal-category-title').textContent =
           journalCategories.find(item => item.id === category).label;
-        const entries = journalEntries.filter(item =>
-          category === 'creative'
-            ? (item.category === 'novels' || item.category === 'scripts')
-            : item.category === 'notes'
-        ).sort((a,b) =>
-          b.date.localeCompare(a.date) ||
-          ((a.category === 'novels' ? 0 : 1) - (b.category === 'novels' ? 0 : 1)) ||
-          a.title.localeCompare(b.title, 'ja')
-        );
-        journalList.replaceChildren();
-        entries.forEach(item => {
-          const li = document.createElement('li');
-          const link = document.createElement('a');
-          link.href = '#journal/' + encodeURIComponent(item.id);
-          const title = document.createElement('span');
-          title.className = 'journal-entry-title';
-          const displayTitle = item.listTitle || item.title;
-          title.textContent = item.category === 'novels' ? '小説『' + displayTitle + '』'
-            : item.category === 'scripts' ? 'シナリオ『' + displayTitle + '』'
-            : '『' + displayTitle + '』';
-          const date = document.createElement('time');
-          date.className = 'journal-entry-date';
-          date.dateTime = item.date;
-          date.textContent = item.date.replaceAll('-', '.');
-          link.append(title, date);
-          li.append(link);
-          journalList.append(li);
-        });
-        journalEmpty.hidden = entries.length !== 0;
+        document.getElementById('journal-entry-list').replaceChildren();
+        document.getElementById('journal-empty').hidden = false;
       }
-
-      let activeArticleRequest = 0;
-      let preferVerticalReading = true;
-      const readerAuthor = document.getElementById('journal-reader-author');
-      const journalDisclaimer = document.getElementById('journal-disclaimer');
-      const readerControls = document.getElementById('journal-reader-controls');
-      const readerToggle = document.getElementById('journal-orientation-toggle');
-      const readerHint = document.getElementById('journal-reading-hint');
-      const articleCache = new Map();
-      function setJournalWritingMode(vertical, rememberPreference = true) {
-        if (rememberPreference) preferVerticalReading = vertical;
-        journalReaderBody.classList.toggle('is-vertical', vertical);
-        journalReaderBody.classList.toggle('is-horizontal', !vertical);
-        readerToggle.textContent = vertical ? '横書きに切り替える' : '縦書きに切り替える';
-        readerHint.textContent = vertical ? '横方向にスクロールしてお読みください' : '下方向にスクロールしてお読みください';
-        const readingType = journalReaderBody.classList.contains('is-screenplay') ? 'シナリオ' : journalReaderBody.classList.contains('is-notes') ? '雑記' : '小説';
-        journalReaderBody.setAttribute('aria-label', readingType + (vertical ? '本文（縦書き）' : '本文（横書き）'));
-        journalReaderBody.scrollLeft = 0;
-      }
-      readerToggle.addEventListener('click', () => setJournalWritingMode(!preferVerticalReading));
-      journalReaderBody.addEventListener('wheel', event => {
-        if (!preferVerticalReading || event.ctrlKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
-        if (journalReaderBody.scrollWidth <= journalReaderBody.clientWidth + 1) return;
-        event.preventDefault();
-        journalReaderBody.scrollLeft -= event.deltaY;
-      }, {passive:false});
-      async function loadJournalContent(article, requestId) {
-        try {
-          if (!articleCache.has(article.contentFile)) {
-            const response = await fetch(article.contentFile);
-            if (!response.ok) throw new Error('HTTP ' + response.status);
-            let data;
-            if (article.compressed) {
-              if (!response.body || typeof DecompressionStream !== 'function') throw new Error('gzip reader unavailable');
-              const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
-              data = JSON.parse(await new Response(stream).text());
-            } else {
-              data = await response.json();
-            }
-            if (!Array.isArray(data.blocks) || data.title !== article.title) throw new Error('Invalid article content');
-            articleCache.set(article.contentFile, data);
-          }
-          if (requestId !== activeArticleRequest) return;
-          const data = articleCache.get(article.contentFile);
-          journalReaderBody.replaceChildren();
-          const screenplayData = data.schemaVersion === 2 && article.category === 'scripts';
-          data.blocks.forEach(block => {
-            if (screenplayData) {
-              if (block.k === 'space') {
-                const space = document.createElement('div');
-                space.className = 'script-space';
-                space.setAttribute('aria-hidden','true');
-                journalReaderBody.append(space);
-                return;
-              }
-              const element = document.createElement(block.k === 'scene' || block.k === 'heading' ? 'h3' : 'p');
-              element.className = 'script-line script-' + (block.k || 'action');
-              if (typeof block.l === 'number') element.style.setProperty('--script-indent', block.l + 'em');
-              if (typeof block.f === 'number') element.style.setProperty('--script-first', block.f + 'em');
-              if (Array.isArray(block.s)) {
-                block.s.forEach(part => {
-                  if (typeof part === 'string') {
-                    element.append(document.createTextNode(part));
-                  } else if (part && typeof part.b === 'string') {
-                    const ruby = document.createElement('ruby');
-                    ruby.append(document.createTextNode(part.b));
-                    if (part.r) {
-                      const rt = document.createElement('rt');
-                      rt.textContent = part.r;
-                      ruby.append(rt);
-                    }
-                    element.append(ruby);
-                  }
-                });
-              } else {
-                element.textContent = block.t || '';
-              }
-              journalReaderBody.append(element);
-              return;
-            }
-            if (block.type === 'spacer') {
-              const space = document.createElement('div');
-              space.className = 'journal-paragraph-space';
-              space.setAttribute('aria-hidden','true');
-              journalReaderBody.append(space);
-              return;
-            }
-            const element = document.createElement('p');
-            if (block.indent) element.classList.add('is-indented');
-            if (block.type === 'end' || block.type === 'colophon') element.classList.add('journal-'+block.type);
-            element.textContent = block.text || '';
-            journalReaderBody.append(element);
-          });
-          journalReaderBody.scrollLeft = 0;
-        } catch (error) {
-          if (requestId === activeArticleRequest) {
-            journalReaderBody.replaceChildren();
-            const warning = document.createElement('p');
-            warning.textContent = '本文を読み込めませんでした。ページを再読み込みしてお試しください。';
-            journalReaderBody.append(warning);
-          }
-        }
-      }
-      function renderJournalPage(articleId) {
-        const article = journalEntries.find(item => item.id === articleId);
-        const requestId = ++activeArticleRequest;
-        journalListView.hidden = Boolean(article);
-        journalReader.hidden = !article;
-        if (!article) {
-          renderJournalCategory(activeJournalCategory);
-          return null;
-        }
-        activeJournalCategory = article.category === 'notes' ? 'notes' : 'creative';
-        journalTitle.textContent = article.title;
-        journalDate.textContent = article.date ? article.date.replaceAll('-', '.') : '';
-        readerAuthor.textContent = article.author || '';
-        readerAuthor.hidden = !article.author;
-        journalDisclaimer.hidden = !(article.category === 'novels' || article.category === 'scripts');
-        readerControls.hidden = !article.vertical;
-        journalReaderBody.classList.toggle('is-screenplay', article.category === 'scripts');
-        journalReaderBody.classList.toggle('is-notes', article.category === 'notes');
-        setJournalWritingMode(article.vertical !== false && preferVerticalReading, article.vertical !== false);
-        journalReaderBody.replaceChildren();
-        if (article.contentFile) {
-          const status = document.createElement('p');
-          status.textContent = '本文を読み込んでいます…';
-          journalReaderBody.append(status);
-          loadJournalContent(article, requestId);
-        } else {
-          (article.blocks || []).forEach(block => {
-            const type = block.type === 'h3' ? 'h3' : block.type === 'divider' ? 'hr' : 'p';
-            const element = document.createElement(type);
-            if (type !== 'hr') element.textContent = block.text || '';
-            journalReaderBody.append(element);
-          });
-        }
-        return article;
+      // Individual article pages have been removed; keep the JOURNAL index.
+      function renderJournalPage() {
+        renderJournalCategory(activeJournalCategory);
+        return null;
       }
       journalTabs.forEach((tab,index) => {
         tab.addEventListener('click', () => renderJournalCategory(tab.dataset.category));
